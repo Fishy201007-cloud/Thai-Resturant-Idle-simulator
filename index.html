@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Sawadee Baht 🍜 Thai Restaurant Idle Simulator</title>
+<meta name="description" content="Grow your own Thai restaurant empire in 3D! Cook Pad Thai, Tom Yum, Green Curry and more, hire chefs, upgrade your kitchen, and expand your franchise." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+  <canvas id="scene"></canvas>
+  <div id="labels"></div>
+
+  <div id="ui">
+    <header id="topbar">
+      <div class="brand">🍜 <span>Sawadee Baht</span></div>
+      <div class="stats">
+        <div class="money" id="moneyDisplay">฿0</div>
+        <div class="rate" id="rateDisplay">+฿0/s</div>
+      </div>
+      <div class="franchise" id="franchiseBadge" title="Franchise bonus">x1.0</div>
+      <button id="menuToggle" aria-label="Toggle menu">☰</button>
+    </header>
+
+    <div id="toastLayer"></div>
+
+    <main id="panel">
+      <div id="prestigeBar" class="hidden">
+        <button id="prestigeBtn">🏯 Expand Franchise</button>
+        <div id="prestigeInfo"></div>
+      </div>
+      <div id="stationList"></div>
+      <footer id="panelFooter">
+        <button id="muteBtn" title="Mute/unmute">🔊</button>
+        <button id="resetBtn" title="Reset game">♻️ Reset</button>
+        <span class="version">v1.0 — tap a station to cook!</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="hint">Drag to look around · Tap a cooking station to cook</div>
+
+  <div id="offlineModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>🌙 Welcome back!</h2>
+      <p id="offlineText"></p>
+      <button id="offlineClose">Nice, let's cook!</button>
+    </div>
+  </div>
+
+  <div id="loading">
+    <div class="loading-inner">
+      <div class="bowl">🍜</div>
+      <div>Firing up the woks...</div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
